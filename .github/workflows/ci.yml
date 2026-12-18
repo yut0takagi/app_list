@@ -1,0 +1,118 @@
+# 共通の CI（yut0takagi/takachanman-ci）を呼ぶ。takachanman-ci の scripts/add_ci.py が書いた
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: ["feature/factory"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同じ PR に push し直したら、前の検査を止める。既定のブランチへの push は commit ごとに別のグループにして、
+# 続けて push しても間の commit の検査が取り消されないようにする
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - directory: "gen_apps/app_20250812_151558_0001"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_152037_0002"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_152211_0003"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_152405_0004"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_153211_0009"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_153328_0010"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_153547_0011"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_154136_0014"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_154318_0015"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_154514_0016"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_154722_0017"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_154915_0018"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_155100_0019"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_155502_0020"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_160409_0022"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_160547_0023"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_161346_0027"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_170437_0028"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_172459_0029"
+            python-version: "3.11"
+          - directory: "gen_apps/app_20250812_172641_0030"
+            python-version: "3.11"
+    uses: yut0takagi/takachanman-ci/.github/workflows/python.yml@v1
+    with:
+      working-directory: ${{ matrix.directory }}
+      python-version: ${{ matrix.python-version }}
+
+  docker:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - directory: "gen_apps/app_20250812_151558_0001"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_152037_0002"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_152211_0003"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_152405_0004"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_153211_0009"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_153328_0010"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_153547_0011"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_154136_0014"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_154318_0015"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_154514_0016"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_154722_0017"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_154915_0018"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_155100_0019"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_155502_0020"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_160409_0022"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_160547_0023"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_161346_0027"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_170437_0028"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_172459_0029"
+            dockerfile: "Dockerfile"
+          - directory: "gen_apps/app_20250812_172641_0030"
+            dockerfile: "Dockerfile"
+    uses: yut0takagi/takachanman-ci/.github/workflows/docker.yml@v1
+    with:
+      working-directory: ${{ matrix.directory }}
+      dockerfile: ${{ matrix.dockerfile }}
