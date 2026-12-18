@@ -1,0 +1,53 @@
+# 依存の更新。月 1 回、エコシステムごとに 1 本の PR にまとめ、公開から 7 日たった版だけを出す。
+# takachanman-ci の scripts/add_ci.py が書いた
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directories:
+      - "/gen_apps/app_20250812_151558_0001"
+      - "/gen_apps/app_20250812_152037_0002"
+      - "/gen_apps/app_20250812_152211_0003"
+      - "/gen_apps/app_20250812_152405_0004"
+      - "/gen_apps/app_20250812_152547_0005"
+      - "/gen_apps/app_20250812_152742_0006"
+      - "/gen_apps/app_20250812_152905_0007"
+      - "/gen_apps/app_20250812_153044_0008"
+      - "/gen_apps/app_20250812_153211_0009"
+      - "/gen_apps/app_20250812_153328_0010"
+      - "/gen_apps/app_20250812_153547_0011"
+      - "/gen_apps/app_20250812_153808_0012"
+      - "/gen_apps/app_20250812_153939_0013"
+      - "/gen_apps/app_20250812_154136_0014"
+      - "/gen_apps/app_20250812_154318_0015"
+      - "/gen_apps/app_20250812_154514_0016"
+      - "/gen_apps/app_20250812_154722_0017"
+      - "/gen_apps/app_20250812_154915_0018"
+      - "/gen_apps/app_20250812_155100_0019"
+      - "/gen_apps/app_20250812_155502_0020"
+      - "/gen_apps/app_20250812_160139_0021"
+      - "/gen_apps/app_20250812_160409_0022"
+      - "/gen_apps/app_20250812_160547_0023"
+      - "/gen_apps/app_20250812_160813_0024"
+      - "/gen_apps/app_20250812_160939_0025"
+      - "/gen_apps/app_20250812_161133_0026"
+      - "/gen_apps/app_20250812_161346_0027"
+      - "/gen_apps/app_20250812_170437_0028"
+      - "/gen_apps/app_20250812_172459_0029"
+      - "/gen_apps/app_20250812_172641_0030"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      pip:
+        patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directories:
+      - "/"
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
